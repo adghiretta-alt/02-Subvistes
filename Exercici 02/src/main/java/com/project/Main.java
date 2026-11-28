@@ -1,4 +1,4 @@
-+package com.project;
+package com.project;
 
 import javafx.application.Application;
 import javafx.scene.Scene;

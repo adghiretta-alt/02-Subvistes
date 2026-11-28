@@ -10,93 +10,67 @@ import javafx.scene.layout.HBox;
 import java.io.InputStream;
 
 public class ControllerListItem
-        extends ListCell<Controller.NintendoItem> {
+                extends ListCell<Controller.NintendoItem> {
 
-    private final ImageView imageView =
-            new ImageView();
+        private final ImageView imageView = new ImageView();
 
-    private final HBox box =
-            new HBox(15);
+        private final HBox box = new HBox(15);
 
+        public ControllerListItem() {
 
-    public ControllerListItem() {
+                box.setAlignment(
+                                Pos.CENTER_LEFT);
 
-        box.setAlignment(
-                Pos.CENTER_LEFT
-        );
+                box.setPadding(
+                                new Insets(5));
 
-        box.setPadding(
-                new Insets(5)
-        );
+                imageView.setFitWidth(75);
+                imageView.setFitHeight(65);
 
+                imageView.setPreserveRatio(true);
 
-        imageView.setFitWidth(75);
-        imageView.setFitHeight(65);
-
-        imageView.setPreserveRatio(true);
-
-
-        box.getChildren().add(
-                imageView
-        );
-    }
-
-
-    @Override
-    protected void updateItem(
-            Controller.NintendoItem item,
-            boolean empty
-    ) {
-
-        super.updateItem(
-                item,
-                empty
-        );
-
-
-        if (empty || item == null) {
-
-            setText(null);
-            setGraphic(null);
-
-            return;
+                box.getChildren().add(
+                                imageView);
         }
 
+        @Override
+        protected void updateItem(
+                        Controller.NintendoItem item,
+                        boolean empty) {
 
-        setText(item.name);
+                super.updateItem(
+                                item,
+                                empty);
 
+                if (empty || item == null) {
 
-        setStyle("""
-                -fx-font-size: 18px;
-                """);
+                        setText(null);
+                        setGraphic(null);
 
+                        return;
+                }
 
-        imageView.setImage(null);
+                setText(item.name);
 
+                setStyle("""
+                                -fx-font-size: 18px;
+                                """);
 
-        if (
-                item.image != null
-                        &&
-                !item.image.isBlank()
-        ) {
+                imageView.setImage(null);
 
-            InputStream stream =
-                    getClass()
-                            .getResourceAsStream(
-                                    "/assets/data/images/"
-                                            + item.image
-                            );
+                if (item.image != null
+                                &&
+                                !item.image.isBlank()) {
 
+                        InputStream stream = getClass().getResourceAsStream("/icons/data/images/" + item.image);
 
-            if (stream != null) {
+                        if (stream != null) {
 
-                imageView.setImage(
-                        new Image(stream)
-                );
-            }
+                                imageView.setImage(
+                                                new Image(stream));
+                        }
+                }
+
+                setGraphic(box);
         }
-
-
-        setGraphic(box);
-    }
 }
