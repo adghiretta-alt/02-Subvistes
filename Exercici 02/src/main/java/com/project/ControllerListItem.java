@@ -9,68 +9,57 @@ import javafx.scene.layout.HBox;
 
 import java.io.InputStream;
 
-public class ControllerListItem
-                extends ListCell<Controller.NintendoItem> {
+/**
+ * Cel·la personalitzada per als ListView.
+ * Dibuixa cada fila combinant una miniatura de la imatge a l'esquerra i el nom a la dreta.
+ */
+public class ControllerListItem extends ListCell<Controller.NintendoItem> {
 
-        private final ImageView imageView = new ImageView();
+    private final ImageView imageView = new ImageView();
+    private final HBox box = new HBox(15);
 
-        private final HBox box = new HBox(15);
+    public ControllerListItem() {
+        box.setAlignment(Pos.CENTER_LEFT);
+        box.setPadding(new Insets(5));
 
-        public ControllerListItem() {
+        // Mida fixa per a les miniatures de la llista
+        imageView.setFitWidth(75);
+        imageView.setFitHeight(65);
+        imageView.setPreserveRatio(true);
 
-                box.setAlignment(
-                                Pos.CENTER_LEFT);
+        box.getChildren().add(imageView);
+    }
 
-                box.setPadding(
-                                new Insets(5));
+    /**
+     * Mètode que JavaFX crida automàticament cada vegada que ha de pintar
+     * o reciclar una fila de la llista.
+     */
+    @Override
+    protected void updateItem(Controller.NintendoItem item, boolean empty) {
+        super.updateItem(item, empty);
 
-                imageView.setFitWidth(75);
-                imageView.setFitHeight(65);
-
-                imageView.setPreserveRatio(true);
-
-                box.getChildren().add(
-                                imageView);
+        // Si la fila és buida, netegem el text i els gràfics per evitar dades residuals
+        if (empty || item == null) {
+            setText(null);
+            setGraphic(null);
+            return;
         }
 
-        @Override
-        protected void updateItem(
-                        Controller.NintendoItem item,
-                        boolean empty) {
+        // Assignem el nom de l'element i la mida de lletra
+        setText(item.name);
+        setStyle("-fx-font-size: 18px;");
 
-                super.updateItem(
-                                item,
-                                empty);
+        // Netegem la imatge anterior abans de carregar la nova
+        imageView.setImage(null);
 
-                if (empty || item == null) {
-
-                        setText(null);
-                        setGraphic(null);
-
-                        return;
-                }
-
-                setText(item.name);
-
-                setStyle("""
-                                -fx-font-size: 18px;
-                                """);
-
-                imageView.setImage(null);
-
-                if (item.image != null
-                                &&
-                                !item.image.isBlank()) {
-
-                        InputStream stream = getClass().getResourceAsStream("/icons/data/images/" + item.image);
-
-                        if (stream != null) {
-
-                                imageView.setImage(
-                                                new Image(stream));
-                        }
-                }
-
-                setGraphic(box);
+        if (item.image != null && !item.image.isBlank()) {
+            InputStream stream = getClass().getResourceAsStream("/icons/data/images/" + item.image);
+            if (stream != null) {
+                imageView.setImage(new Image(stream));
+            }
         }
+
+        // Mostrem el contenidor HBox amb la imatge al costat del text
+        setGraphic(box);
+    }
 }
